@@ -12,16 +12,16 @@ Used by implementors for displaying information about discovered Consumers.
 
 ## Inheritance
 
-[`OTPComponentStatus`](OTPComponentStatus)
+[`OTPComponentStatus`](./OTPComponentStatus)
 
 ## Initializers
 
-### `init(name:cid:ipAddress:sequenceErrors:state:moduleIdentifiers:)`
+### `init(name:cid:ipMode:ipAddresses:sequenceErrors:state:moduleIdentifiers:)`
 
 Creates a new OTP Consumer Status.
 
 ``` swift
-public init(name: String, cid: UUID, ipAddress: String, sequenceErrors: Int, state: OTPComponentState, moduleIdentifiers: [OTPModuleIdentifier])
+public init(name: String, cid: UUID, ipMode: OTPIPMode, ipAddresses: [String], sequenceErrors: Int, state: OTPComponentState, moduleIdentifiers: [OTPModuleIdentifier])
 ```
 
 Includes identifying and status information.
@@ -30,7 +30,8 @@ Includes identifying and status information.
 
   - name: The human-readable name of this Consumer.
   - cid: The CID of this Consumer.
-  - ipAddress: The IP Address of this Consumer.
+  - ipMode: The IP mode of this Consumer.
+  - ipAddresses: The IP Addresses of this Consumer.
   - sequenceErrors: The number of sequence errors from this Consumer.
   - state: The state of this Consumer.
   - moduleIdentifiers: The supported module identifiers of this Consumer.
@@ -53,12 +54,20 @@ A human-readable name for the consumer.
 var name: String
 ```
 
-### `ipAddress`
+### `ipMode`
 
-The IP address of the consumer.
+The IP mode of the producer.
 
 ``` swift
-var ipAddress: String
+var ipMode: OTPIPMode
+```
+
+### `ipAddresses`
+
+The IP addresses of the consumer.
+
+``` swift
+var ipAddresses: [String]
 ```
 
 ### `sequenceErrors`

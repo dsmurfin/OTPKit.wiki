@@ -14,7 +14,7 @@ Required methods for objects implementing this delegate.
 
 ## Requirements
 
-## layerError(\_:)
+### layerError(\_:​)
 
 Notifies the delegate of errors in parsing layers.
 
@@ -22,11 +22,11 @@ Notifies the delegate of errors in parsing layers.
 func layerError(_ errorDescription: String)
 ```
 
-### Parameters
+#### Parameters
 
   - errorDescription: A human-readable description of the error.
 
-## sequenceError(\_:)
+### sequenceError(\_:​)
 
 Notifies the delegate of sequence errors.
 
@@ -34,11 +34,11 @@ Notifies the delegate of sequence errors.
 func sequenceError(_ errorDescription: String)
 ```
 
-### Parameters
+#### Parameters
 
   - errorDescription: A human-readable description of the error.
 
-## unknownError(\_:)
+### unknownError(\_:​)
 
 Notifies the delegate of unknown errors.
 
@@ -46,6 +46,6 @@ Notifies the delegate of unknown errors.
 func unknownError(_ errorDescription: String)
 ```
 
-### Parameters
+#### Parameters
 
   - errorDescription: A human-readable description of the error.

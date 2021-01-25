@@ -21,7 +21,7 @@ Example usage:
 
 ## Inheritance
 
-`Equatable`, [`OTPModule`](OTPModule)
+`Equatable`, [`OTPModule`](./OTPModule)
 
 ## Initializers
 
@@ -65,7 +65,7 @@ let identifier: OTPModuleIdentifier
 The size of the module's data in bytes.
 
 ``` swift
-let dataLength: OTPPDULength
+let dataLength: OTPPDULength = 24
 ```
 
 ### `moduleLength`
@@ -73,7 +73,7 @@ let dataLength: OTPPDULength
 The total size of the module in bytes, including identifiers and length.
 
 ``` swift
-let moduleLength: OTPPDULength
+let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.data.rawValue)
 ```
 
 ### `vX`
@@ -81,7 +81,7 @@ let moduleLength: OTPPDULength
 The X position velocity in μm/s.
 
 ``` swift
-var vX: Int32
+var vX: Int32 = 0
 ```
 
 ### `vY`
@@ -89,7 +89,7 @@ var vX: Int32
 The Y position velocity in μm/s.
 
 ``` swift
-var vY: Int32
+var vY: Int32 = 0
 ```
 
 ### `vZ`
@@ -97,7 +97,7 @@ var vY: Int32
 The Z position velocity in μm/s.
 
 ``` swift
-var vZ: Int32
+var vZ: Int32 = 0
 ```
 
 ### `aX`
@@ -105,7 +105,7 @@ var vZ: Int32
 The X position acceleration in μm/s².
 
 ``` swift
-var aX: Int32
+var aX: Int32 = 0
 ```
 
 ### `aY`
@@ -113,7 +113,7 @@ var aX: Int32
 The Y position acceleration in μm/s².
 
 ``` swift
-var aY: Int32
+var aY: Int32 = 0
 ```
 
 ### `aZ`
@@ -121,7 +121,7 @@ var aY: Int32
 The Z position acceleration in μm/s².
 
 ``` swift
-var aZ: Int32
+var aZ: Int32 = 0
 ```
 
 ### `logDescription`

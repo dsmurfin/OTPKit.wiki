@@ -21,7 +21,7 @@ Example usage:
 
 ## Inheritance
 
-`Equatable`, [`OTPModule`](OTPModule)
+`Equatable`, [`OTPModule`](./OTPModule)
 
 ## Initializers
 
@@ -62,7 +62,7 @@ let identifier: OTPModuleIdentifier
 The size of the module's data in bytes.
 
 ``` swift
-let dataLength: OTPPDULength
+let dataLength: OTPPDULength = 12
 ```
 
 ### `moduleLength`
@@ -70,7 +70,7 @@ let dataLength: OTPPDULength
 The total size of the module in bytes, including identifiers and length.
 
 ``` swift
-let moduleLength: OTPPDULength
+let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.data.rawValue)
 ```
 
 ### `x`
@@ -78,7 +78,7 @@ let moduleLength: OTPPDULength
 The X scale in unitless millionths i.e 1,000,000 = reference size (x1), 500,000 = half reference size (0.5x).
 
 ``` swift
-var x: Int32
+var x: Int32 = 1000000
 ```
 
 ### `y`
@@ -86,7 +86,7 @@ var x: Int32
 The Y scale in unitless millionths i.e 1,000,000 = reference size (x1), 500,000 = half reference size (0.5x).
 
 ``` swift
-var y: Int32
+var y: Int32 = 1000000
 ```
 
 ### `z`
@@ -94,7 +94,7 @@ var y: Int32
 The Z scale in unitless millionths i.e 1,000,000 = reference size (x1), 500,000 = half reference size (0.5x).
 
 ``` swift
-var z: Int32
+var z: Int32 = 1000000
 ```
 
 ### `logDescription`
@@ -147,7 +147,7 @@ Merges an arrray of modules.
 public static func merge(modules: [OTPModule]) -> (module: Self?, excludePoint: Bool)
 ```
 
-> Precondition: All modules must be of the same type.
+> 
 
 #### Parameters
 
@@ -165,7 +165,7 @@ Calculates whether this module is considered equal to another one.
 public func isEqualToModule(_ module: OTPModule) -> Bool
 ```
 
-> Precondition: Both modules must be of the same type.
+> 
 
 #### Parameters
 

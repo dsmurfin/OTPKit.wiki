@@ -10,11 +10,7 @@ The Internet Protocol version used by a Component.
 
   - ipv4Only: Only use IPv4
 
-<!-- end list -->
-
   - ipv6Only: Only use IPv6
-
-<!-- end list -->
 
   - ipv4And6: Use IPv4 and IPv6
 

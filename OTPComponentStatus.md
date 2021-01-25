@@ -12,7 +12,7 @@ The core requirements of an OTP Component Status.
 
 ## Requirements
 
-## cid
+### cid
 
 A globally unique identifier (UUID) representing the component, compliant with RFC 4122.
 
@@ -20,7 +20,7 @@ A globally unique identifier (UUID) representing the component, compliant with R
 var cid: UUID
 ```
 
-## name
+### name
 
 A human-readable name for the component.
 
@@ -28,15 +28,23 @@ A human-readable name for the component.
 var name: String
 ```
 
-## ipAddress
+### ipMode
 
-The IP address of the component.
+The IP mode of the component.
 
 ``` swift
-var ipAddress: String
+var ipMode: OTPIPMode
 ```
 
-## sequenceErrors
+### ipAddresses
+
+The IP addresses of the component.
+
+``` swift
+var ipAddresses: [String]
+```
+
+### sequenceErrors
 
 The number of sequence errors in advertisement messages from the component.
 
@@ -44,7 +52,7 @@ The number of sequence errors in advertisement messages from the component.
 var sequenceErrors: Int
 ```
 
-## state
+### state
 
 The state of this component.
 

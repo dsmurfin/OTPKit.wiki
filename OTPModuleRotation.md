@@ -21,7 +21,7 @@ Example usage:
 
 ## Inheritance
 
-`Equatable`, [`OTPModule`](OTPModule)
+`Equatable`, [`OTPModule`](./OTPModule)
 
 ## Initializers
 
@@ -64,7 +64,7 @@ let identifier: OTPModuleIdentifier
 The size of the module's data in bytes.
 
 ``` swift
-let dataLength: OTPPDULength
+let dataLength: OTPPDULength = 12
 ```
 
 ### `moduleLength`
@@ -72,7 +72,7 @@ let dataLength: OTPPDULength
 The total size of the module in bytes, including identifiers and length.
 
 ``` swift
-let moduleLength: OTPPDULength
+let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.data.rawValue)
 ```
 
 ### `minPermitted`
@@ -80,7 +80,7 @@ let moduleLength: OTPPDULength
 The minimum permitted value for all variables in this module.
 
 ``` swift
-let minPermitted: UInt32
+let minPermitted: UInt32 = 0
 ```
 
 ### `maxPermitted`
@@ -88,7 +88,7 @@ let minPermitted: UInt32
 The maximum permitted value for all variables in this module.
 
 ``` swift
-let maxPermitted: UInt32
+let maxPermitted: UInt32 = 359999999
 ```
 
 ### `x`
@@ -96,7 +96,7 @@ let maxPermitted: UInt32
 The X rotation in millionths of a decimal degree i.e. 45,000,000 = 45°.
 
 ``` swift
-var x: UInt32
+var x: UInt32 = 0
 ```
 
 ### `y`
@@ -104,7 +104,7 @@ var x: UInt32
 The Y rotation in millionths of a decimal degree i.e. 45,000,000 = 45°.
 
 ``` swift
-var y: UInt32
+var y: UInt32 = 0
 ```
 
 ### `z`
@@ -112,7 +112,7 @@ var y: UInt32
 The Z rotation in millionths of a decimal degree i.e. 45,000,000 = 45°.
 
 ``` swift
-var z: UInt32
+var z: UInt32 = 0
 ```
 
 ### `logDescription`
@@ -165,7 +165,7 @@ Merges an arrray of modules.
 public static func merge(modules: [OTPModule]) -> (module: Self?, excludePoint: Bool)
 ```
 
-> Precondition: All modules must be of the same type.
+> 
 
 #### Parameters
 
@@ -183,7 +183,7 @@ Calculates whether this module is considered equal to another one.
 public func isEqualToModule(_ module: OTPModule) -> Bool
 ```
 
-> Precondition: Both modules must be of the same type.
+> 
 
 #### Parameters
 

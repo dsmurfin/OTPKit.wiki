@@ -14,7 +14,7 @@ Required methods for objects implementing this delegate.
 
 ## Requirements
 
-## consumerStatusChanged(\_:)
+### consumerStatusChanged(\_:​)
 
 Notifies the delegate that a consumer's status has changed.
 
@@ -22,6 +22,6 @@ Notifies the delegate that a consumer's status has changed.
 func consumerStatusChanged(_ consumer: OTPConsumerStatus)
 ```
 
-### Parameters
+#### Parameters
 
   - consumer: The consumer which has changed.

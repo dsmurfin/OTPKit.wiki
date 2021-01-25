@@ -12,7 +12,7 @@ Implementors providing their own module types must implement all of these requir
 
 ## Requirements
 
-## identifier
+### identifier
 
 Uniquely identifies the module using an `OTPModuleIdentifier`.
 
@@ -20,7 +20,7 @@ Uniquely identifies the module using an `OTPModuleIdentifier`.
 var identifier: OTPModuleIdentifier
 ```
 
-## dataLength
+### dataLength
 
 The size of the module's data in bytes.
 
@@ -28,7 +28,7 @@ The size of the module's data in bytes.
 var dataLength: OTPPDULength
 ```
 
-## moduleLength
+### moduleLength
 
 The total size of the module in bytes, including identifiers and length.
 
@@ -36,7 +36,7 @@ The total size of the module in bytes, including identifiers and length.
 var moduleLength: OTPPDULength
 ```
 
-## logDescription
+### logDescription
 
 A human-readable log description of this module.
 
@@ -44,7 +44,7 @@ A human-readable log description of this module.
 var logDescription: String
 ```
 
-## createAsData()
+### createAsData()
 
 Creates a Module as Data.
 
@@ -52,11 +52,11 @@ Creates a Module as Data.
 func createAsData() -> Data
 ```
 
-### Returns
+#### Returns
 
 The `OTPModule` as a `Data` object.
 
-## parse(fromData:)
+### parse(fromData:​)
 
 Attempts to create an `OTPModule` from the data.
 
@@ -64,19 +64,19 @@ Attempts to create an `OTPModule` from the data.
 static func parse(fromData data: Data) throws -> (module: Self, length: OTPPDULength)
 ```
 
-### Parameters
+#### Parameters
 
   - data: The data to be parsed.
 
-### Throws
+#### Throws
 
 An error of type `ModuleLayerValidationError`.
 
-### Returns
+#### Returns
 
 A valid `OTPModule` and the length of the PDU.
 
-## merge(modules:)
+### merge(modules:​)
 
 Merges an arrray of modules.
 
@@ -84,17 +84,17 @@ Merges an arrray of modules.
 static func merge(modules: [OTPModule]) -> (module: Self?, excludePoint: Bool)
 ```
 
-> Precondition: All modules must be of the same type.
+> 
 
-### Parameters
+#### Parameters
 
   - modules: The `OTPModule`s to be merged.
 
-### Returns
+#### Returns
 
 An optional `OTPModule` of this type, and whether to exclude the `OTPPoint` due to a mismatch.
 
-## isEqualToModule(\_:)
+### isEqualToModule(\_:​)
 
 Calculates whether this module is considered equal to another one.
 
@@ -102,12 +102,12 @@ Calculates whether this module is considered equal to another one.
 func isEqualToModule(_ module: OTPModule) -> Bool
 ```
 
-> Precondition: Both modules must be of the same type.
+> 
 
-### Parameters
+#### Parameters
 
   - module: The `OTPModule` to be compared against.
 
-### Returns
+#### Returns
 
 Whether these `OTPModule`s are considered equal.

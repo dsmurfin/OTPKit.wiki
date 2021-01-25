@@ -14,7 +14,7 @@ Required methods for objects implementing this delegate.
 
 ## Requirements
 
-## replaceAllPoints(\_:)
+### replaceAllPoints(\_:​)
 
 Notifies the delegate of all points.
 
@@ -22,11 +22,11 @@ Notifies the delegate of all points.
 func replaceAllPoints(_ points: [OTPPoint])
 ```
 
-### Parameters
+#### Parameters
 
   - points: Merged points from all online producers sorted with the lowest address first.
 
-## changes(forPoints:)
+### changes(forPoints:​)
 
 Notifies the delegate that a consumer has changes for points.
 
@@ -34,11 +34,11 @@ Notifies the delegate that a consumer has changes for points.
 func changes(forPoints points: [OTPPoint])
 ```
 
-### Parameters
+#### Parameters
 
   - points: The points with changes.
 
-## producerStatusChanged(\_:)
+### producerStatusChanged(\_:​)
 
 Notifies the delegate that a producer's status has changed.
 
@@ -46,11 +46,11 @@ Notifies the delegate that a producer's status has changed.
 func producerStatusChanged(_ producer: OTPProducerStatus)
 ```
 
-### Parameters
+#### Parameters
 
   - producer: The producer which has changed.
 
-## discoveredSystemNumbers(\_:)
+### discoveredSystemNumbers(\_:​)
 
 Notifies the delegate of the system numbers of producers on the network being advertised to this consumer.
 
@@ -58,6 +58,6 @@ Notifies the delegate of the system numbers of producers on the network being ad
 func discoveredSystemNumbers(_ systemNumbers: [OTPSystemNumber])
 ```
 
-### Parameters
+#### Parameters
 
   - systemNumbers: The system numbers this consumer has discovered.

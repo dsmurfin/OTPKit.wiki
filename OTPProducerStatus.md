@@ -12,16 +12,16 @@ Used by implementors for displaying information about discovered Producers.
 
 ## Inheritance
 
-[`OTPComponentStatus`](OTPComponentStatus)
+[`OTPComponentStatus`](./OTPComponentStatus)
 
 ## Initializers
 
-### `init(name:cid:ipAddress:sequenceErrors:state:)`
+### `init(name:cid:ipMode:ipAddresses:sequenceErrors:state:)`
 
 Creates a new OTP Producer Status.
 
 ``` swift
-public init(name: String, cid: UUID, ipAddress: String, sequenceErrors: Int, state: OTPComponentState)
+public init(name: String, cid: UUID, ipMode: OTPIPMode, ipAddresses: [String], sequenceErrors: Int, state: OTPComponentState)
 ```
 
 Includes identifying and status information.
@@ -30,7 +30,8 @@ Includes identifying and status information.
 
   - name: The human-readable name of this Producer.
   - cid: The CID of this Producer.
-  - ipAddress: The IP Address of this Producer.
+  - ipMode: The IP mode of this Producer.
+  - ipAddresses: The IP Addresses of this Producer.
   - sequenceErrors: The number of sequence errors from this Producer.
   - state: The state of this Producer.
   - online: Optional: Whether this Producer is considered online.
@@ -53,12 +54,20 @@ A human-readable name for the producer.
 var name: String
 ```
 
-### `ipAddress`
+### `ipMode`
 
-The IP address of the producer.
+The IP mode of the producer.
 
 ``` swift
-var ipAddress: String
+var ipMode: OTPIPMode
+```
+
+### `ipAddresses`
+
+The IP addresses of the producer.
+
+``` swift
+var ipAddresses: [String]
 ```
 
 ### `sequenceErrors`

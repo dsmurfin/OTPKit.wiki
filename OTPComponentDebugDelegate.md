@@ -14,7 +14,7 @@ Required methods for objects implementing this delegate.
 
 ## Requirements
 
-## debugLog(\_:)
+### debugLog(\_:​)
 
 Notifies the delegate of a new debug log entry.
 
@@ -22,11 +22,11 @@ Notifies the delegate of a new debug log entry.
 func debugLog(_ logMessage: String)
 ```
 
-### Parameters
+#### Parameters
 
   - logMessage: A human-readable log message.
 
-## debugSocketLog(\_:)
+### debugSocketLog(\_:​)
 
 Notifies the delegate of a new socket debug log entry.
 
@@ -34,6 +34,6 @@ Notifies the delegate of a new socket debug log entry.
 func debugSocketLog(_ logMessage: String)
 ```
 
-### Parameters
+#### Parameters
 
   - logMessage: A human-readable log message.

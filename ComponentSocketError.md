@@ -46,6 +46,14 @@ It was not possible to bind to a port/interface.
 case couldNotBind(message: String)
 ```
 
+### `couldNotAssignMulticastInterface`
+
+It was not possible to assign the interface on which to send multicast.
+
+``` swift
+case couldNotAssignMulticastInterface(message: String)
+```
+
 ### `couldNotReceive`
 
 It was not possible to start receiving data, e.g. because no bind occured first.

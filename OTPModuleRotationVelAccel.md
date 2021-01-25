@@ -23,7 +23,7 @@ Example usage:
 
 ## Inheritance
 
-`Equatable`, [`OTPModule`](OTPModule)
+`Equatable`, [`OTPModule`](./OTPModule)
 
 ## Initializers
 
@@ -67,7 +67,7 @@ let identifier: OTPModuleIdentifier
 The size of the module's data in bytes.
 
 ``` swift
-let dataLength: OTPPDULength
+let dataLength: OTPPDULength = 24
 ```
 
 ### `moduleLength`
@@ -75,7 +75,7 @@ let dataLength: OTPPDULength
 The total size of the module in bytes, including identifiers and length.
 
 ``` swift
-let moduleLength: OTPPDULength
+let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.data.rawValue)
 ```
 
 ### `minPermitted`
@@ -83,7 +83,7 @@ let moduleLength: OTPPDULength
 The minimum permitted value for all variables in this module.
 
 ``` swift
-let minPermitted: Int32
+let minPermitted: Int32 = -360000000
 ```
 
 ### `maxPermitted`
@@ -91,7 +91,7 @@ let minPermitted: Int32
 The maximum permitted value for all variables in this module.
 
 ``` swift
-let maxPermitted: Int32
+let maxPermitted: Int32 = 360000000
 ```
 
 ### `vX`
@@ -99,7 +99,7 @@ let maxPermitted: Int32
 The X rotation velocity in thousandths of a decimal degree/s i.e. 5,000 = 5°/s.
 
 ``` swift
-var vX: Int32
+var vX: Int32 = 0
 ```
 
 ### `vY`
@@ -107,7 +107,7 @@ var vX: Int32
 The Y rotation velocity in thousandths of a decimal degree/s i.e. 5,000 = 5°/s.
 
 ``` swift
-var vY: Int32
+var vY: Int32 = 0
 ```
 
 ### `vZ`
@@ -115,7 +115,7 @@ var vY: Int32
 The Z rotation velocity in thousandths of a decimal degree/s i.e. 5,000 = 5°/s.
 
 ``` swift
-var vZ: Int32
+var vZ: Int32 = 0
 ```
 
 ### `aX`
@@ -123,7 +123,7 @@ var vZ: Int32
 The X rotation acceleration in thousandths of a decimal degree/s² i.e. 5,000 = 5°/s².
 
 ``` swift
-var aX: Int32
+var aX: Int32 = 0
 ```
 
 ### `aY`
@@ -131,7 +131,7 @@ var aX: Int32
 The Y rotation acceleration in thousandths of a decimal degree/s² i.e. 5,000 = 5°/s².
 
 ``` swift
-var aY: Int32
+var aY: Int32 = 0
 ```
 
 ### `aZ`
@@ -139,7 +139,7 @@ var aY: Int32
 The Z rotation acceleration in thousandths of a decimal degree/s² i.e. 5,000 = 5°/s².
 
 ``` swift
-var aZ: Int32
+var aZ: Int32 = 0
 ```
 
 ### `logDescription`
@@ -192,7 +192,7 @@ Merges an arrray of modules.
 public static func merge(modules: [OTPModule]) -> (module: Self?, excludePoint: Bool)
 ```
 
-> Precondition: All modules must be of the same type.
+> 
 
 #### Parameters
 
@@ -210,7 +210,7 @@ Calculates whether this module is considered equal to another one.
 public func isEqualToModule(_ module: OTPModule) -> Bool
 ```
 
-> Precondition: Both modules must be of the same type.
+> 
 
 #### Parameters
 
