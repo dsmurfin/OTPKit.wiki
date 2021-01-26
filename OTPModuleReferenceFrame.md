@@ -69,7 +69,7 @@ let identifier: OTPModuleIdentifier
 The size of the module's data in bytes.
 
 ``` swift
-let dataLength: OTPPDULength = 8
+let dataLength: OTPPDULength = 7
 ```
 
 ### `moduleLength`
