@@ -3,7 +3,7 @@
 Point Validation Error
 
 ``` swift
-public enum OTPPointValidationError
+public enum OTPPointValidationError: LocalizedError 
 ```
 
 Enumerates all possible Point parsing errors.
@@ -40,7 +40,7 @@ case invalidSystemNumber
 
 ### `invalidPriority`
 
-The point number is out-of-range.
+The priority is out-of-range.
 
 ``` swift
 case invalidPriority
@@ -109,5 +109,5 @@ case moduleAssociatedExists
 A human-readable description of the error.
 
 ``` swift
-var logDescription: String
+public var logDescription: String 
 ```

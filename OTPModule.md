@@ -3,12 +3,22 @@
 OTP Module
 
 ``` swift
-public protocol OTPModule
+public protocol OTPModule 
 ```
 
 An OTP Module contains specific transform information about an `OTPPoint` such as position, rotation and hierarchy.
 
 Implementors providing their own module types must implement all of these requirements for creating, sending and parsing received modules of that type.
+
+## Default Implementations
+
+### `moduleIdentifier`
+
+An instance accessor of the static module identifier.
+
+``` swift
+public var moduleIdentifier: OTPModuleIdentifier 
+```
 
 ## Requirements
 
@@ -17,7 +27,7 @@ Implementors providing their own module types must implement all of these requir
 Uniquely identifies the module using an `OTPModuleIdentifier`.
 
 ``` swift
-var identifier: OTPModuleIdentifier
+static var identifier: OTPModuleIdentifier 
 ```
 
 ### dataLength
@@ -25,7 +35,7 @@ var identifier: OTPModuleIdentifier
 The size of the module's data in bytes.
 
 ``` swift
-var dataLength: OTPPDULength
+static var dataLength: OTPPDULength 
 ```
 
 ### moduleLength
@@ -33,7 +43,7 @@ var dataLength: OTPPDULength
 The total size of the module in bytes, including identifiers and length.
 
 ``` swift
-var moduleLength: OTPPDULength
+static var moduleLength: OTPPDULength 
 ```
 
 ### logDescription
@@ -41,7 +51,15 @@ var moduleLength: OTPPDULength
 A human-readable log description of this module.
 
 ``` swift
-var logDescription: String
+var logDescription: String 
+```
+
+### init()
+
+Initializes this `OTPModule` with default values.
+
+``` swift
+init()
 ```
 
 ### createAsData()

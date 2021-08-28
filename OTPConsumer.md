@@ -3,7 +3,7 @@
 OTP Consumer
 
 ``` swift
-final public class OTPConsumer: Component
+final public class OTPConsumer: Component 
 ```
 
 An `OTPConsumer` is the intended target of information from an `OTPProducer`.
@@ -38,7 +38,7 @@ Example usage:
 
 ## Inheritance
 
-`Component`
+[`Component`](./Component), [`ComponentSocketDelegate`](./ComponentSocketDelegate)
 
 ## Initializers
 
@@ -47,7 +47,7 @@ Example usage:
 Creates a new Consumer using a name, interface and delegate queue, and optionally a CID, IP Mode, modules.
 
 ``` swift
-public init(name: String, cid: UUID = UUID(), ipMode: OTPIPMode = .ipv4Only, interface: String, moduleTypes: [OTPModule.Type], observedSystems: [OTPSystemNumber], delegateQueue: DispatchQueue, delegateInterval: Int)
+public init(name: String, cid: UUID = UUID(), ipMode: OTPIPMode = .ipv4Only, interface: String, moduleTypes: [OTPModule.Type], observedSystems: [OTPSystemNumber], delegateQueue: DispatchQueue, delegateInterval: Int) 
 ```
 
 The CID of a Consumer should persist across launches, so should be stored in persistent storage.
@@ -70,7 +70,7 @@ The CID of a Consumer should persist across launches, so should be stored in per
 Changes the consumer delegate of this consumer to the the object passed.
 
 ``` swift
-public func setConsumerDelegate(_ delegate: OTPConsumerDelegate?)
+public func setConsumerDelegate(_ delegate: OTPConsumerDelegate?) 
 ```
 
 #### Parameters
@@ -82,7 +82,7 @@ public func setConsumerDelegate(_ delegate: OTPConsumerDelegate?)
 Changes the protocol error delegate of this consumer to the the object passed.
 
 ``` swift
-public func setProtocolErrorDelegate(_ delegate: OTPComponentProtocolErrorDelegate?)
+public func setProtocolErrorDelegate(_ delegate: OTPComponentProtocolErrorDelegate?) 
 ```
 
 #### Parameters
@@ -94,7 +94,7 @@ public func setProtocolErrorDelegate(_ delegate: OTPComponentProtocolErrorDelega
 Changes the protocol error delegate of this consumer to the the object passed.
 
 ``` swift
-public func setDebugDelegate(_ delegate: OTPComponentDebugDelegate?)
+public func setDebugDelegate(_ delegate: OTPComponentDebugDelegate?) 
 ```
 
 #### Parameters
@@ -106,7 +106,7 @@ public func setDebugDelegate(_ delegate: OTPComponentDebugDelegate?)
 Starts this Consumer.
 
 ``` swift
-public func start() throws
+public func start() throws 
 ```
 
 The Consumer will begin transmitting OTP Advertisement Messages, and listening for OTP Advertisement and OTP Transform Messages.
@@ -126,7 +126,7 @@ An error of type `ComponentSocketError`.
 Stops this Consumer.
 
 ``` swift
-public func stop()
+public func stop() 
 ```
 
 When stopped, this Consumer will no longer transmit or listen for OTP Messages.
@@ -136,7 +136,7 @@ When stopped, this Consumer will no longer transmit or listen for OTP Messages.
 Updates the human-readable name of this Consumer.
 
 ``` swift
-public func update(name: String)
+public func update(name: String) 
 ```
 
 #### Parameters
@@ -148,7 +148,7 @@ public func update(name: String)
 Adds additional module types to those supported by this Consumer.
 
 ``` swift
-public func addModuleTypes(_ moduleTypes: [OTPModule.Type])
+public func addModuleTypes(_ moduleTypes: [OTPModule.Type]) 
 ```
 
 #### Parameters
@@ -160,7 +160,7 @@ public func addModuleTypes(_ moduleTypes: [OTPModule.Type])
 Removes module types from those supported by this Consumer.
 
 ``` swift
-public func removeModuleTypes(_ moduleTypes: [OTPModule.Type])
+public func removeModuleTypes(_ moduleTypes: [OTPModule.Type]) 
 ```
 
 #### Parameters
@@ -172,7 +172,7 @@ public func removeModuleTypes(_ moduleTypes: [OTPModule.Type])
 Updates the system numbers that are observed by this Consumer.
 
 ``` swift
-public func observeSystemNumbers(_ systemNumbers: [OTPSystemNumber])
+public func observeSystemNumbers(_ systemNumbers: [OTPSystemNumber]) 
 ```
 
 #### Parameters
@@ -184,7 +184,7 @@ public func observeSystemNumbers(_ systemNumbers: [OTPSystemNumber])
 Requests point names from all Producers.
 
 ``` swift
-public func requestProducerPointNames()
+public func requestProducerPointNames() 
 ```
 
 Names are also requested whenever a Producer is first discovered.

@@ -3,7 +3,7 @@
 OTP Component Protocol Error Delegate
 
 ``` swift
-public protocol OTPComponentProtocolErrorDelegate: AnyObject
+public protocol OTPComponentProtocolErrorDelegate: AnyObject 
 ```
 
 Required methods for objects implementing this delegate.

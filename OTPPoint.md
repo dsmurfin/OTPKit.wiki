@@ -3,7 +3,7 @@
 OTP Point
 
 ``` swift
-public struct OTPPoint: Comparable, Hashable
+public struct OTPPoint: Comparable, Hashable 
 ```
 
 The smallest, indivisible component having properties of motion. This may be the center of a complex Object, or merely one of many Points on it.
@@ -21,7 +21,7 @@ OTP Points are identified using an `OTPAddress`, and contain `OTPModule`s contai
 Initializes a new OTP Point.
 
 ``` swift
-public init(address: OTPAddress, priority: UInt8, name: String = "")
+public init(address: OTPAddress, priority: UInt8, name: String = "") 
 ```
 
 #### Parameters
@@ -37,7 +37,7 @@ public init(address: OTPAddress, priority: UInt8, name: String = "")
 The `OTPAddress` identifying the point.
 
 ``` swift
-var address: OTPAddress
+public var address: OTPAddress
 ```
 
 ### `priority`
@@ -45,7 +45,7 @@ var address: OTPAddress
 The priority of the point, used when arbitrating between multiple points with the same `OTPAddress`.
 
 ``` swift
-var priority: UInt8
+public var priority: UInt8
 ```
 
 ### `name`
@@ -53,7 +53,7 @@ var priority: UInt8
 A human-readable name for this point.
 
 ``` swift
-var name: String
+public var name: String
 ```
 
 ### `modules`
@@ -61,7 +61,7 @@ var name: String
 The modules for this point.
 
 ``` swift
-var modules: [OTPModule]
+public var modules: [OTPModule]
 ```
 
 ### `cid`
@@ -69,7 +69,7 @@ var modules: [OTPModule]
 An optional winning CID for this point (when from a producer).
 
 ``` swift
-var cid: UUID?
+public var cid: UUID?
 ```
 
 ### `sampled`
@@ -77,17 +77,31 @@ var cid: UUID?
 An optional sampled time for this point (when from a producer).
 
 ``` swift
-var sampled: UInt64?
+public var sampled: UInt64?
 ```
 
 ## Methods
 
-### `==(lhs:rhs:)`
+### `hash(into:)`
+
+OTP Point `Hashable`
+
+``` swift
+public func hash(into hasher: inout Hasher) 
+```
+
+#### Parameters
+
+  - hashable: The hasher to use when combining the components of this instance.
+
+## Operators
+
+### `==`
 
 OTP Point `Equatable`
 
 ``` swift
-public static func ==(lhs: Self, rhs: Self) -> Bool
+public static func == (lhs: Self, rhs: Self) -> Bool 
 ```
 
 #### Parameters
@@ -99,12 +113,12 @@ public static func ==(lhs: Self, rhs: Self) -> Bool
 
 Whether the instances are considered equal.
 
-### `<(lhs:rhs:)`
+### `<`
 
 OTP Point `Comparable`
 
 ``` swift
-public static func <(lhs: Self, rhs: Self) -> Bool
+public static func < (lhs: Self, rhs: Self) -> Bool 
 ```
 
 #### Parameters
@@ -115,15 +129,3 @@ public static func <(lhs: Self, rhs: Self) -> Bool
 #### Returns
 
 Whether the first instance is considered smaller than the second.
-
-### `hash(into:)`
-
-OTP Point `Hashable`
-
-``` swift
-public func hash(into hasher: inout Hasher)
-```
-
-#### Parameters
-
-  - hashable: The hasher to use when combining the components of this instance.

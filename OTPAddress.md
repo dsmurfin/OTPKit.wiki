@@ -3,7 +3,7 @@
 OTP Address
 
 ``` swift
-public struct OTPAddress: Comparable, Hashable
+public struct OTPAddress: Comparable, Hashable 
 ```
 
 The combination of `OTPSystemNumber`, `OTPGroupNumber`, and `OTPPointNumber` make up the `OTPAddress` which identifies an `OTPPoint`.
@@ -21,7 +21,7 @@ It is intended that addresses are unique within the network, but duplicate addre
 Initializes a new OTP Address.
 
 ``` swift
-public init(systemNumber: OTPSystemNumber, groupNumber: OTPGroupNumber, pointNumber: OTPPointNumber) throws
+public init(systemNumber: OTPSystemNumber, groupNumber: OTPGroupNumber, pointNumber: OTPPointNumber) throws 
 ```
 
 #### Parameters
@@ -39,7 +39,7 @@ An error of type `PointValidationError`
 Initializes a new OTP Address.
 
 ``` swift
-public init(_ systemNumber: OTPSystemNumber, _ groupNumber: OTPGroupNumber, _ pointNumber: OTPPointNumber) throws
+public init(_ systemNumber: OTPSystemNumber,_ groupNumber: OTPGroupNumber,_ pointNumber: OTPPointNumber) throws 
 ```
 
 #### Parameters
@@ -59,7 +59,7 @@ An error of type `PointValidationError`
 The system number component.
 
 ``` swift
-var systemNumber: OTPSystemNumber
+public var systemNumber: OTPSystemNumber
 ```
 
 ### `groupNumber`
@@ -67,7 +67,7 @@ var systemNumber: OTPSystemNumber
 The group number component.
 
 ``` swift
-var groupNumber: OTPGroupNumber
+public var groupNumber: OTPGroupNumber
 ```
 
 ### `pointNumber`
@@ -75,7 +75,7 @@ var groupNumber: OTPGroupNumber
 The point number component.
 
 ``` swift
-var pointNumber: OTPPointNumber
+public var pointNumber: OTPPointNumber
 ```
 
 ### `description`
@@ -83,17 +83,31 @@ var pointNumber: OTPPointNumber
 A human-readable description of the address in the approved format.
 
 ``` swift
-var description: String
+public var description: String 
 ```
 
 ## Methods
 
-### `==(lhs:rhs:)`
+### `hash(into:)`
+
+OTP Address `Hashable`
+
+``` swift
+public func hash(into hasher: inout Hasher) 
+```
+
+#### Parameters
+
+  - hashable: The hasher to use when combining the components of this instance.
+
+## Operators
+
+### `==`
 
 OTP Address `Equatable`
 
 ``` swift
-public static func ==(lhs: Self, rhs: Self) -> Bool
+public static func == (lhs: Self, rhs: Self) -> Bool 
 ```
 
 #### Parameters
@@ -105,12 +119,12 @@ public static func ==(lhs: Self, rhs: Self) -> Bool
 
 Whether the instances are considered equal.
 
-### `<(lhs:rhs:)`
+### `<`
 
 OTP Address `Comparable`
 
 ``` swift
-public static func <(lhs: Self, rhs: Self) -> Bool
+public static func < (lhs: Self, rhs: Self) -> Bool 
 ```
 
 #### Parameters
@@ -121,15 +135,3 @@ public static func <(lhs: Self, rhs: Self) -> Bool
 #### Returns
 
 Whether the first instance is considered smaller than the second.
-
-### `hash(into:)`
-
-OTP Address `Hashable`
-
-``` swift
-public func hash(into hasher: inout Hasher)
-```
-
-#### Parameters
-
-  - hashable: The hasher to use when combining the components of this instance.

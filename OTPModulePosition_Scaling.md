@@ -3,7 +3,7 @@
 OTP Module Position Scaling Options
 
 ``` swift
-public enum Scaling
+public enum Scaling: Int 
 ```
 
 Enumerates the possible scaling options for this module.
@@ -19,7 +19,7 @@ Enumerates the possible scaling options for this module.
 Indicates the position values are in μm.
 
 ``` swift
-case μm
+case μm = 0
 ```
 
 ### `mm`
@@ -27,5 +27,5 @@ case μm
 Indicates the position values are in mm.
 
 ``` swift
-case mm
+case mm = 1
 ```

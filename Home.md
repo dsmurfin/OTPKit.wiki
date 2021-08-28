@@ -1,27 +1,29 @@
 # Types
 
-  - [ComponentSocketError](./ComponentSocketError):
-    Component Socket Error
-  - [OTPComponentState](./OTPComponentState):
-    OTP Component State
-  - [OTPProducerStatus](./OTPProducerStatus):
-    OTP Producer Status
-  - [OTPConsumerStatus](./OTPConsumerStatus):
-    OTP Consumer Status
   - [OTPConsumer](./OTPConsumer):
     OTP Consumer
   - [OTPProducer](./OTPProducer):
     OTP Producer
+  - [ComponentSocketError](./ComponentSocketError):
+    Component Socket Error
+  - [OTPComponentState](./OTPComponentState):
+    OTP Component State
   - [OTPIPMode](./OTPIPMode):
     IP Mode
+  - [OTPModulePosition.Scaling](./OTPModulePosition_Scaling):
+    OTP Module Position Scaling Options
+  - [OTPPointValidationError](./OTPPointValidationError):
+    Point Validation Error
+  - [OTPProducerStatus](./OTPProducerStatus):
+    OTP Producer Status
+  - [OTPConsumerStatus](./OTPConsumerStatus):
+    OTP Consumer Status
   - [OTPAddress](./OTPAddress):
     OTP Address
   - [OTPModuleIdentifier](./OTPModuleIdentifier):
     OTP Module Identifier
   - [OTPModulePosition](./OTPModulePosition):
     OTP Module Position
-  - [OTPModulePosition.Scaling](./OTPModulePosition_Scaling):
-    OTP Module Position Scaling Options
   - [OTPModulePositionVelAccel](./OTPModulePositionVelAccel):
     OTP Module Position Velocity/Acceleration
   - [OTPModuleReferenceFrame](./OTPModuleReferenceFrame):
@@ -34,8 +36,6 @@
     OTP Module Scale
   - [OTPPoint](./OTPPoint):
     OTP Point
-  - [OTPPointValidationError](./OTPPointValidationError):
-    Point Validation Error
 
 # Protocols
 

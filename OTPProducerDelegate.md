@@ -3,7 +3,7 @@
 OTP Producer Delegate
 
 ``` swift
-public protocol OTPProducerDelegate: AnyObject
+public protocol OTPProducerDelegate: AnyObject 
 ```
 
 Required methods for objects implementing this delegate.

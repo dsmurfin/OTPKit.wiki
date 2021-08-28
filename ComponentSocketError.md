@@ -3,7 +3,7 @@
 Component Socket Error
 
 ``` swift
-public enum ComponentSocketError
+public enum ComponentSocketError: LocalizedError 
 ```
 
 Enumerates all possible `ComponentSocketError` errors.
@@ -69,5 +69,5 @@ case couldNotReceive(message: String)
 A human-readable description of the error useful for logging purposes.
 
 ``` swift
-var logDescription: String
+public var logDescription: String 
 ```

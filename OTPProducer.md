@@ -3,7 +3,7 @@
 OTP Producer
 
 ``` swift
-final public class OTPProducer: Component
+final public class OTPProducer: Component 
 ```
 
 An `OTPProducer` transmits OTP Transform Messages.
@@ -60,7 +60,7 @@ Example usage:
 
 ## Inheritance
 
-`Component`
+[`Component`](./Component), [`ComponentSocketDelegate`](./ComponentSocketDelegate)
 
 ## Initializers
 
@@ -69,7 +69,7 @@ Example usage:
 Creates a new Producer using a name, interface and delegate queue, and optionally a CID, IP Mode, Priority, interval.
 
 ``` swift
-public init(name: String, cid: UUID = UUID(), ipMode: OTPIPMode = .ipv4Only, interface: String, priority: UInt8 = 100, interval: Int = 50, delegateQueue: DispatchQueue)
+public init(name: String, cid: UUID = UUID(), ipMode: OTPIPMode = .ipv4Only, interface: String, priority: UInt8 = 100, interval: Int = 50, delegateQueue: DispatchQueue) 
 ```
 
 The CID of a Producer should persist across launches, so should be stored in persistent storage.
@@ -91,7 +91,7 @@ The CID of a Producer should persist across launches, so should be stored in per
 Changes the producer delegate of this producer to the the object passed.
 
 ``` swift
-public func setProducerDelegate(_ delegate: OTPProducerDelegate?)
+public func setProducerDelegate(_ delegate: OTPProducerDelegate?) 
 ```
 
 #### Parameters
@@ -103,7 +103,7 @@ public func setProducerDelegate(_ delegate: OTPProducerDelegate?)
 Changes the protocol error delegate of this producer to the the object passed.
 
 ``` swift
-public func setProtocolErrorDelegate(_ delegate: OTPComponentProtocolErrorDelegate?)
+public func setProtocolErrorDelegate(_ delegate: OTPComponentProtocolErrorDelegate?) 
 ```
 
 #### Parameters
@@ -115,7 +115,7 @@ public func setProtocolErrorDelegate(_ delegate: OTPComponentProtocolErrorDelega
 Changes the protocol error delegate of this producer to the the object passed.
 
 ``` swift
-public func setDebugDelegate(_ delegate: OTPComponentDebugDelegate?)
+public func setDebugDelegate(_ delegate: OTPComponentDebugDelegate?) 
 ```
 
 #### Parameters
@@ -127,7 +127,7 @@ public func setDebugDelegate(_ delegate: OTPComponentDebugDelegate?)
 Starts this Producer.
 
 ``` swift
-public func start() throws
+public func start() throws 
 ```
 
 The Producer will begin transmitting and listening for OTP Advertisement Messages.
@@ -155,7 +155,7 @@ An error of type `ComponentSocketError`.
 Stops this Producer.
 
 ``` swift
-public func stop()
+public func stop() 
 ```
 
 When stopped, this Component will no longer transmit or listen for OTP Messages.
@@ -165,7 +165,7 @@ When stopped, this Component will no longer transmit or listen for OTP Messages.
 Updates the human-readable name of this Producer.
 
 ``` swift
-public func update(name: String)
+public func update(name: String) 
 ```
 
 #### Parameters
@@ -177,7 +177,7 @@ public func update(name: String)
 Adds a new Point with this Address and optionally Priority. If a Priority is not provided, the default Priority for this Producer is used.
 
 ``` swift
-public func addPoint(with address: OTPAddress, priority: UInt8? = nil, name: String = "") throws
+public func addPoint(with address: OTPAddress, priority: UInt8? = nil, name: String = "") throws 
 ```
 
 A single Producer shall not use the same Address to describe multiple Points, unless they represent the same point on the same physical object and are transmitted using different priorities. *See E1.59 Section 7.1.2.2.*
@@ -199,7 +199,7 @@ An error of type `PointValidationError`.
 Removes any existing Points with this Address and optionally Priority. If a Priority is not provided, all Points with this Address are removed.
 
 ``` swift
-public func removePoints(with address: OTPAddress, priority: UInt8? = nil) throws
+public func removePoints(with address: OTPAddress, priority: UInt8? = nil) throws 
 ```
 
 #### Parameters
@@ -216,7 +216,7 @@ An error of type `PointValidationError`.
 Renames any existing Points with this Address. All points using the same address must have the same name, even if they are transmitted with different priorities.
 
 ``` swift
-public func renamePoints(with address: OTPAddress, name: String) throws
+public func renamePoints(with address: OTPAddress, name: String) throws 
 ```
 
 #### Parameters
@@ -233,7 +233,7 @@ An error of type `PointValidationError`.
 Adds a new module to the Point with this Address and optionally Priority. If a Priority is not provided, this Module is added to all Points with this Address.
 
 ``` swift
-public func addModule(_ module: OTPModule, toPoint address: OTPAddress, priority: UInt8? = nil) throws
+public func addModule(_ module: OTPModule, toPoint address: OTPAddress, priority: UInt8? = nil) throws 
 ```
 
 #### Parameters
@@ -251,7 +251,7 @@ An error of type `PointValidationError`
 Removes an existing Module with the Module Identifier provided from any Point with this Address and optionally Priority. If a Priority is not provided, Modules with this Module Identifier are removed from all Points with this Address.
 
 ``` swift
-public func removeModule(with moduleIdentifier: OTPModuleIdentifier, fromPoint address: OTPAddress, priority: UInt8? = nil) throws
+public func removeModule(with moduleIdentifier: OTPModuleIdentifier, fromPoint address: OTPAddress, priority: UInt8? = nil) throws 
 ```
 
 #### Parameters
@@ -269,7 +269,7 @@ An error of type `PointValidationError`
 Updates this module for the Point with this Address and optionally Priority. If a Priority is not provided, this Module is updated for all Points using this Address.
 
 ``` swift
-public func updateModule(_ module: OTPModule, forPoint address: OTPAddress, priority: UInt8? = nil) throws
+public func updateModule(_ module: OTPModule, forPoint address: OTPAddress, priority: UInt8? = nil) throws 
 ```
 
 #### Parameters

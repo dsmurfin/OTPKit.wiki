@@ -3,7 +3,7 @@
 OTP Module Reference Frame
 
 ``` swift
-public struct OTPModuleReferenceFrame: OTPModule, Hashable
+public struct OTPModuleReferenceFrame: OTPModule, Hashable 
 ```
 
 Implements an OTP Standard Module of the Reference Frame type and handles creation and parsing.
@@ -39,7 +39,7 @@ Example usage:
 Initializes this `OTPModule` with default values.
 
 ``` swift
-public init()
+public init() 
 ```
 
 ### `init(address:)`
@@ -47,7 +47,7 @@ public init()
 Initializes an OTP Module Reference Frame.
 
 ``` swift
-public init(address: OTPAddress)
+public init(address: OTPAddress) 
 ```
 
 #### Parameters
@@ -61,7 +61,7 @@ public init(address: OTPAddress)
 Uniquely identifies the module using an `OTPModuleIdentifier`.
 
 ``` swift
-let identifier: OTPModuleIdentifier
+public static let identifier: OTPModuleIdentifier 
 ```
 
 ### `dataLength`
@@ -69,7 +69,7 @@ let identifier: OTPModuleIdentifier
 The size of the module's data in bytes.
 
 ``` swift
-let dataLength: OTPPDULength = 7
+public static let dataLength: OTPPDULength = 7
 ```
 
 ### `moduleLength`
@@ -77,7 +77,7 @@ let dataLength: OTPPDULength = 7
 The total size of the module in bytes, including identifiers and length.
 
 ``` swift
-let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.data.rawValue)
+public static let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.data.rawValue)
 ```
 
 ### `systemNumber`
@@ -85,7 +85,7 @@ let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.da
 The `OTPSystemNumber ` of the reference frame of the `OTPPoint` containing this module.
 
 ``` swift
-var systemNumber: OTPSystemNumber = 1
+public var systemNumber: OTPSystemNumber = 1
 ```
 
 ### `groupNumber`
@@ -93,7 +93,7 @@ var systemNumber: OTPSystemNumber = 1
 The `OTPGroupNumber ` of the reference frame of the `OTPPoint` containing this module.
 
 ``` swift
-var groupNumber: OTPGroupNumber = 1
+public var groupNumber: OTPGroupNumber = 1
 ```
 
 ### `pointNumber`
@@ -101,7 +101,7 @@ var groupNumber: OTPGroupNumber = 1
 The `OTPPointNumber ` of the reference frame of the `OTPPoint` containing this module.
 
 ``` swift
-var pointNumber: OTPPointNumber = 1
+public var pointNumber: OTPPointNumber = 1
 ```
 
 ### `logDescription`
@@ -109,7 +109,7 @@ var pointNumber: OTPPointNumber = 1
 A human-readable log description of this module.
 
 ``` swift
-var logDescription: String
+public var logDescription: String 
 ```
 
 ## Methods
@@ -119,7 +119,7 @@ var logDescription: String
 Creates a Module as Data.
 
 ``` swift
-public func createAsData() -> Data
+public func createAsData() -> Data 
 ```
 
 #### Returns
@@ -131,7 +131,7 @@ The `OTPModule `as a `Data` object.
 Attempts to create an `OTPModuleReferenceFrame` from the data.
 
 ``` swift
-public static func parse(fromData data: Data) throws -> (module: Self, length: OTPPDULength)
+public static func parse(fromData data: Data) throws -> (module: Self, length: OTPPDULength) 
 ```
 
 #### Parameters
@@ -151,7 +151,7 @@ A valid `OTPModuleReferenceFrame` and the length of the PDU.
 Merges an arrray of modules.
 
 ``` swift
-public static func merge(modules: [OTPModule]) -> (module: Self?, excludePoint: Bool)
+public static func merge(modules: [OTPModule]) -> (module: Self?, excludePoint: Bool) 
 ```
 
 > 
@@ -169,7 +169,7 @@ An optional `OTPModule` of this type, and whether to exclude the `OTPPoint` due 
 Calculates whether this module is considered equal to another one.
 
 ``` swift
-public func isEqualToModule(_ module: OTPModule) -> Bool
+public func isEqualToModule(_ module: OTPModule) -> Bool 
 ```
 
 > 

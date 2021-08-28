@@ -3,7 +3,7 @@
 OTP Module Position
 
 ``` swift
-public struct OTPModulePosition: OTPModule, Equatable
+public struct OTPModulePosition: OTPModule, Equatable 
 ```
 
 Implements an OTP Standard Module of the Position type and handles creation and parsing.
@@ -30,7 +30,7 @@ Example usage:
 Initializes this `OTPModule` with default values.
 
 ``` swift
-public init()
+public init() 
 ```
 
 ### `init(x:y:z:scaling:)`
@@ -38,7 +38,7 @@ public init()
 Initializes an OTP Module Position.
 
 ``` swift
-public init(x: Int32, y: Int32, z: Int32, scaling: Scaling)
+public init(x: Int32, y: Int32, z: Int32, scaling: Scaling) 
 ```
 
 #### Parameters
@@ -55,7 +55,7 @@ public init(x: Int32, y: Int32, z: Int32, scaling: Scaling)
 Uniquely identifies the module using an `OTPModuleIdentifier`.
 
 ``` swift
-let identifier: OTPModuleIdentifier
+public static let identifier: OTPModuleIdentifier 
 ```
 
 ### `dataLength`
@@ -63,7 +63,7 @@ let identifier: OTPModuleIdentifier
 The size of the module's data in bytes.
 
 ``` swift
-let dataLength: OTPPDULength = 13
+public static let dataLength: OTPPDULength = 13
 ```
 
 ### `moduleLength`
@@ -71,7 +71,7 @@ let dataLength: OTPPDULength = 13
 The total size of the module in bytes, including identifiers and length.
 
 ``` swift
-let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.data.rawValue)
+public static let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.data.rawValue)
 ```
 
 ### `scaling`
@@ -79,7 +79,7 @@ let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.da
 The scaling of the position values in this module.
 
 ``` swift
-var scaling: Scaling = .μm
+public var scaling: Scaling = .μm
 ```
 
 ### `x`
@@ -87,7 +87,7 @@ var scaling: Scaling = .μm
 The X position in units dependent on `scaling`.
 
 ``` swift
-var x: Int32 = 0
+public var x: Int32 = 0 
 ```
 
 ### `y`
@@ -95,7 +95,7 @@ var x: Int32 = 0
 The Y position in units dependent on `scaling`.
 
 ``` swift
-var y: Int32 = 0
+public var y: Int32 = 0 
 ```
 
 ### `z`
@@ -103,7 +103,7 @@ var y: Int32 = 0
 The Z position in units dependent on `scaling`.
 
 ``` swift
-var z: Int32 = 0
+public var z: Int32 = 0 
 ```
 
 ### `logDescription`
@@ -111,7 +111,7 @@ var z: Int32 = 0
 A human-readable log description of this module.
 
 ``` swift
-var logDescription: String
+public var logDescription: String 
 ```
 
 ## Methods
@@ -121,7 +121,7 @@ var logDescription: String
 Creates a Module as Data.
 
 ``` swift
-public func createAsData() -> Data
+public func createAsData() -> Data 
 ```
 
 #### Returns
@@ -133,7 +133,7 @@ The `OTPModule `as a `Data` object.
 Attempts to create an `OTPModulePosition` from the data.
 
 ``` swift
-public static func parse(fromData data: Data) throws -> (module: Self, length: OTPPDULength)
+public static func parse(fromData data: Data) throws -> (module: Self, length: OTPPDULength) 
 ```
 
 #### Parameters
@@ -153,7 +153,7 @@ A valid `OTPModulePosition` and the length of the PDU.
 Merges an arrray of modules.
 
 ``` swift
-public static func merge(modules: [OTPModule]) -> (module: Self?, excludePoint: Bool)
+public static func merge(modules: [OTPModule]) -> (module: Self?, excludePoint: Bool) 
 ```
 
 > 
@@ -171,7 +171,7 @@ An optional `OTPModule` of this type, and whether to exclude the `OTPPoint` due 
 Calculates whether this module is considered equal to another one.
 
 ``` swift
-public func isEqualToModule(_ module: OTPModule) -> Bool
+public func isEqualToModule(_ module: OTPModule) -> Bool 
 ```
 
 > 

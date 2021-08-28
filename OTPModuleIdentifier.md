@@ -3,7 +3,7 @@
 OTP Module Identifier
 
 ``` swift
-public struct OTPModuleIdentifier: Comparable, Hashable
+public struct OTPModuleIdentifier: Comparable, Hashable 
 ```
 
 The combination of `OTPManufacturerID`, `OTPModuleNumber`, which uniquely identifies an `OTPModule`.
@@ -19,17 +19,17 @@ The combination of `OTPManufacturerID`, `OTPModuleNumber`, which uniquely identi
 A human-readable log description of this module identifier
 
 ``` swift
-var logDescription: String
+public var logDescription: String 
 ```
 
-## Methods
+## Operators
 
-### `<(lhs:rhs:)`
+### `<`
 
 OTP Module Identifier `Comparable`
 
 ``` swift
-public static func <(lhs: Self, rhs: Self) -> Bool
+public static func < (lhs: Self, rhs: Self) -> Bool 
 ```
 
 #### Parameters

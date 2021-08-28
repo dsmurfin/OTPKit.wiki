@@ -3,7 +3,7 @@
 OTP Component Debug Delegate
 
 ``` swift
-public protocol OTPComponentDebugDelegate: AnyObject
+public protocol OTPComponentDebugDelegate: AnyObject 
 ```
 
 Required methods for objects implementing this delegate.

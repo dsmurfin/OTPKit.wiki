@@ -3,7 +3,7 @@
 OTP Consumer Status
 
 ``` swift
-public struct OTPConsumerStatus: OTPComponentStatus
+public struct OTPConsumerStatus: OTPComponentStatus 
 ```
 
 Stores the status of an `OTPConsumer`, including its name, state (online/offline) and errors.
@@ -21,7 +21,7 @@ Used by implementors for displaying information about discovered Consumers.
 Creates a new OTP Consumer Status.
 
 ``` swift
-public init(name: String, cid: UUID, ipMode: OTPIPMode, ipAddresses: [String], sequenceErrors: Int, state: OTPComponentState, moduleIdentifiers: [OTPModuleIdentifier])
+public init(name: String, cid: UUID, ipMode: OTPIPMode, ipAddresses: [String], sequenceErrors: Int, state: OTPComponentState, moduleIdentifiers: [OTPModuleIdentifier]) 
 ```
 
 Includes identifying and status information.
@@ -43,7 +43,7 @@ Includes identifying and status information.
 A globally unique identifier (UUID) representing the consumer, compliant with RFC 4122.
 
 ``` swift
-let cid: UUID
+public let cid: UUID
 ```
 
 ### `name`
@@ -51,7 +51,7 @@ let cid: UUID
 A human-readable name for the consumer.
 
 ``` swift
-var name: String
+public var name: String
 ```
 
 ### `ipMode`
@@ -59,7 +59,7 @@ var name: String
 The IP mode of the producer.
 
 ``` swift
-var ipMode: OTPIPMode
+public var ipMode: OTPIPMode
 ```
 
 ### `ipAddresses`
@@ -67,7 +67,7 @@ var ipMode: OTPIPMode
 The IP addresses of the consumer.
 
 ``` swift
-var ipAddresses: [String]
+public var ipAddresses: [String]
 ```
 
 ### `sequenceErrors`
@@ -75,7 +75,7 @@ var ipAddresses: [String]
 The number of sequence errors in advertisement messages from the consumer.
 
 ``` swift
-var sequenceErrors: Int
+public var sequenceErrors: Int
 ```
 
 ### `state`
@@ -83,7 +83,7 @@ var sequenceErrors: Int
 The state of this consumer.
 
 ``` swift
-var state: OTPComponentState
+public var state: OTPComponentState
 ```
 
 ### `supportedModuleIdentifiers`
@@ -91,5 +91,5 @@ var state: OTPComponentState
 A list of the module identifiers supported by this consumer.
 
 ``` swift
-var supportedModuleIdentifiers: [String]
+public var supportedModuleIdentifiers: [String]
 ```

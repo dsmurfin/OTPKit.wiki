@@ -3,7 +3,7 @@
 OTP Component Status
 
 ``` swift
-public protocol OTPComponentStatus
+public protocol OTPComponentStatus 
 ```
 
 All `OTPConsumerStatus`s and `OTPProducerStatus`s are OTP Components.
@@ -17,7 +17,7 @@ The core requirements of an OTP Component Status.
 A globally unique identifier (UUID) representing the component, compliant with RFC 4122.
 
 ``` swift
-var cid: UUID
+var cid: UUID 
 ```
 
 ### name
@@ -25,7 +25,7 @@ var cid: UUID
 A human-readable name for the component.
 
 ``` swift
-var name: String
+var name: String 
 ```
 
 ### ipMode
@@ -33,7 +33,7 @@ var name: String
 The IP mode of the component.
 
 ``` swift
-var ipMode: OTPIPMode
+var ipMode: OTPIPMode 
 ```
 
 ### ipAddresses
@@ -41,7 +41,7 @@ var ipMode: OTPIPMode
 The IP addresses of the component.
 
 ``` swift
-var ipAddresses: [String]
+var ipAddresses: [String] 
 ```
 
 ### sequenceErrors
@@ -49,7 +49,7 @@ var ipAddresses: [String]
 The number of sequence errors in advertisement messages from the component.
 
 ``` swift
-var sequenceErrors: Int
+var sequenceErrors: Int 
 ```
 
 ### state
@@ -57,5 +57,5 @@ var sequenceErrors: Int
 The state of this component.
 
 ``` swift
-var state: OTPComponentState
+var state: OTPComponentState 
 ```

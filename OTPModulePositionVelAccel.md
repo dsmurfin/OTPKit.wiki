@@ -3,7 +3,7 @@
 OTP Module Position Velocity/Acceleration
 
 ``` swift
-public struct OTPModulePositionVelAccel: OTPModule, Equatable
+public struct OTPModulePositionVelAccel: OTPModule, Equatable 
 ```
 
 Implements an OTP Standard Module of the Position Velocity/Acceleration type and handles creation and parsing.
@@ -30,7 +30,7 @@ Example usage:
 Initializes this `OTPModule` with default values.
 
 ``` swift
-public init()
+public init() 
 ```
 
 ### `init(vX:vY:vZ:aX:aY:aZ:)`
@@ -38,7 +38,7 @@ public init()
 Initializes an OTP Module Position Velocity/Acceleration.
 
 ``` swift
-public init(vX: Int32, vY: Int32, vZ: Int32, aX: Int32, aY: Int32, aZ: Int32)
+public init(vX: Int32, vY: Int32, vZ: Int32, aX: Int32, aY: Int32, aZ: Int32) 
 ```
 
 #### Parameters
@@ -57,7 +57,7 @@ public init(vX: Int32, vY: Int32, vZ: Int32, aX: Int32, aY: Int32, aZ: Int32)
 Uniquely identifies the module using an `OTPModuleIdentifier`.
 
 ``` swift
-let identifier: OTPModuleIdentifier
+public static let identifier: OTPModuleIdentifier 
 ```
 
 ### `dataLength`
@@ -65,7 +65,7 @@ let identifier: OTPModuleIdentifier
 The size of the module's data in bytes.
 
 ``` swift
-let dataLength: OTPPDULength = 24
+public static let dataLength: OTPPDULength = 24
 ```
 
 ### `moduleLength`
@@ -73,7 +73,7 @@ let dataLength: OTPPDULength = 24
 The total size of the module in bytes, including identifiers and length.
 
 ``` swift
-let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.data.rawValue)
+public static let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.data.rawValue)
 ```
 
 ### `vX`
@@ -81,7 +81,7 @@ let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.da
 The X position velocity in μm/s.
 
 ``` swift
-var vX: Int32 = 0
+public var vX: Int32 = 0
 ```
 
 ### `vY`
@@ -89,7 +89,7 @@ var vX: Int32 = 0
 The Y position velocity in μm/s.
 
 ``` swift
-var vY: Int32 = 0
+public var vY: Int32 = 0
 ```
 
 ### `vZ`
@@ -97,7 +97,7 @@ var vY: Int32 = 0
 The Z position velocity in μm/s.
 
 ``` swift
-var vZ: Int32 = 0
+public var vZ: Int32 = 0
 ```
 
 ### `aX`
@@ -105,7 +105,7 @@ var vZ: Int32 = 0
 The X position acceleration in μm/s².
 
 ``` swift
-var aX: Int32 = 0
+public var aX: Int32 = 0
 ```
 
 ### `aY`
@@ -113,7 +113,7 @@ var aX: Int32 = 0
 The Y position acceleration in μm/s².
 
 ``` swift
-var aY: Int32 = 0
+public var aY: Int32 = 0
 ```
 
 ### `aZ`
@@ -121,7 +121,7 @@ var aY: Int32 = 0
 The Z position acceleration in μm/s².
 
 ``` swift
-var aZ: Int32 = 0
+public var aZ: Int32 = 0
 ```
 
 ### `logDescription`
@@ -129,7 +129,7 @@ var aZ: Int32 = 0
 A human-readable log description of this module.
 
 ``` swift
-var logDescription: String
+public var logDescription: String 
 ```
 
 ## Methods
@@ -139,7 +139,7 @@ var logDescription: String
 Creates a Module as Data.
 
 ``` swift
-public func createAsData() -> Data
+public func createAsData() -> Data 
 ```
 
 #### Returns
@@ -151,7 +151,7 @@ The `OTPModule `as a `Data` object.
 Attempts to create an `OTPModulePositionVelocityAccel` from the data.
 
 ``` swift
-public static func parse(fromData data: Data) throws -> (module: Self, length: OTPPDULength)
+public static func parse(fromData data: Data) throws -> (module: Self, length: OTPPDULength) 
 ```
 
 #### Parameters
@@ -171,7 +171,7 @@ A valid `OTPModulePositionVelocityAccel` and the length of the PDU.
 Merges an arrray of modules.
 
 ``` swift
-public static func merge(modules: [OTPModule]) -> (module: Self?, excludePoint: Bool)
+public static func merge(modules: [OTPModule]) -> (module: Self?, excludePoint: Bool) 
 ```
 
 #### Parameters
@@ -187,7 +187,7 @@ An optional `OTPModule` of this type, and whether to exclude the `OTPPoint` due 
 Compares these modules for equality.
 
 ``` swift
-public func isEqualToModule(_ module: OTPModule) -> Bool
+public func isEqualToModule(_ module: OTPModule) -> Bool 
 ```
 
 #### Parameters

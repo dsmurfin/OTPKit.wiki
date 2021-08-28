@@ -3,7 +3,7 @@
 OTP Module Scale
 
 ``` swift
-public struct OTPModuleScale: OTPModule, Equatable
+public struct OTPModuleScale: OTPModule, Equatable 
 ```
 
 Implements an OTP Standard Module of the Scale type and handles creation and parsing.
@@ -30,7 +30,7 @@ Example usage:
 Initializes this `OTPModule` with default values.
 
 ``` swift
-public init()
+public init() 
 ```
 
 ### `init(x:y:z:)`
@@ -38,7 +38,7 @@ public init()
 Initializes an OTP Module Scale.
 
 ``` swift
-public init(x: Int32 = 1000000, y: Int32 = 1000000, z: Int32 = 1000000)
+public init(x: Int32 = 1000000, y: Int32 = 1000000, z: Int32 = 1000000) 
 ```
 
 #### Parameters
@@ -54,7 +54,7 @@ public init(x: Int32 = 1000000, y: Int32 = 1000000, z: Int32 = 1000000)
 Uniquely identifies the module using an `OTPModuleIdentifier`.
 
 ``` swift
-let identifier: OTPModuleIdentifier
+public static let identifier: OTPModuleIdentifier 
 ```
 
 ### `dataLength`
@@ -62,7 +62,7 @@ let identifier: OTPModuleIdentifier
 The size of the module's data in bytes.
 
 ``` swift
-let dataLength: OTPPDULength = 12
+public static let dataLength: OTPPDULength = 12
 ```
 
 ### `moduleLength`
@@ -70,7 +70,7 @@ let dataLength: OTPPDULength = 12
 The total size of the module in bytes, including identifiers and length.
 
 ``` swift
-let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.data.rawValue)
+public static let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.data.rawValue)
 ```
 
 ### `x`
@@ -78,7 +78,7 @@ let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.da
 The X scale in unitless millionths i.e 1,000,000 = reference size (x1), 500,000 = half reference size (0.5x).
 
 ``` swift
-var x: Int32 = 1000000
+public var x: Int32 = 1000000
 ```
 
 ### `y`
@@ -86,7 +86,7 @@ var x: Int32 = 1000000
 The Y scale in unitless millionths i.e 1,000,000 = reference size (x1), 500,000 = half reference size (0.5x).
 
 ``` swift
-var y: Int32 = 1000000
+public var y: Int32 = 1000000
 ```
 
 ### `z`
@@ -94,7 +94,7 @@ var y: Int32 = 1000000
 The Z scale in unitless millionths i.e 1,000,000 = reference size (x1), 500,000 = half reference size (0.5x).
 
 ``` swift
-var z: Int32 = 1000000
+public var z: Int32 = 1000000
 ```
 
 ### `logDescription`
@@ -102,7 +102,7 @@ var z: Int32 = 1000000
 A human-readable log description of this module.
 
 ``` swift
-var logDescription: String
+public var logDescription: String 
 ```
 
 ## Methods
@@ -112,7 +112,7 @@ var logDescription: String
 Creates a Module as Data.
 
 ``` swift
-public func createAsData() -> Data
+public func createAsData() -> Data 
 ```
 
 #### Returns
@@ -124,7 +124,7 @@ The `OTPModule `as a `Data` object.
 Attempts to create an `OTPModuleScale` from the data.
 
 ``` swift
-public static func parse(fromData data: Data) throws -> (module: Self, length: OTPPDULength)
+public static func parse(fromData data: Data) throws -> (module: Self, length: OTPPDULength) 
 ```
 
 #### Parameters
@@ -144,7 +144,7 @@ A valid `OTPModuleScale` and the length of the PDU.
 Merges an arrray of modules.
 
 ``` swift
-public static func merge(modules: [OTPModule]) -> (module: Self?, excludePoint: Bool)
+public static func merge(modules: [OTPModule]) -> (module: Self?, excludePoint: Bool) 
 ```
 
 > 
@@ -162,7 +162,7 @@ An optional `OTPModule` of this type, and whether to exclude the `OTPPoint` due 
 Calculates whether this module is considered equal to another one.
 
 ``` swift
-public func isEqualToModule(_ module: OTPModule) -> Bool
+public func isEqualToModule(_ module: OTPModule) -> Bool 
 ```
 
 > 
@@ -180,7 +180,7 @@ Whether these `OTPModule`s are considered equal.
 Calculates a valid value for this fields in this module from the string provided.
 
 ``` swift
-public static func validValue(from string: String) -> Int32
+public static func validValue(from string: String) -> Int32 
 ```
 
 #### Parameters

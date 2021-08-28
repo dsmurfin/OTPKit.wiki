@@ -3,7 +3,7 @@
 OTP Consumer Delegate
 
 ``` swift
-public protocol OTPConsumerDelegate: AnyObject
+public protocol OTPConsumerDelegate: AnyObject 
 ```
 
 Required methods for objects implementing this delegate.

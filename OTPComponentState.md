@@ -3,7 +3,7 @@
 OTP Component State
 
 ``` swift
-public enum OTPComponentState
+public enum OTPComponentState: String 
 ```
 
 The transmit state of a component (offline, advertising, online).
@@ -21,7 +21,7 @@ Enumerates the possible states of an `OTPComponent`.
 This component is offline.
 
 ``` swift
-case offline
+case offline = "offline"
 ```
 
 ### `advertising`
@@ -29,7 +29,7 @@ case offline
 This component is only responding to advertisement messages.
 
 ``` swift
-case advertising
+case advertising = "advertising"
 ```
 
 ### `online`
@@ -37,5 +37,5 @@ case advertising
 This component is transmitting transform messages.
 
 ``` swift
-case online
+case online = "online"
 ```

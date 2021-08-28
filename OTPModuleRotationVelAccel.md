@@ -3,7 +3,7 @@
 OTP Module Rotation Velocity/Acceleration
 
 ``` swift
-public struct OTPModuleRotationVelAccel: OTPModule, Equatable
+public struct OTPModuleRotationVelAccel: OTPModule, Equatable 
 ```
 
 Implements an OTP Standard Module of the Rotation Velocity/Acceleration type and handles creation and parsing.
@@ -32,7 +32,7 @@ Example usage:
 Initializes this `OTPModule` with default values.
 
 ``` swift
-public init()
+public init() 
 ```
 
 ### `init(vX:vY:vZ:aX:aY:aZ:)`
@@ -40,7 +40,7 @@ public init()
 Initializes an OTP Module Rotation Velocity/Acceleration.
 
 ``` swift
-public init(vX: Int32, vY: Int32, vZ: Int32, aX: Int32, aY: Int32, aZ: Int32)
+public init(vX: Int32, vY: Int32, vZ: Int32, aX: Int32, aY: Int32, aZ: Int32) 
 ```
 
 #### Parameters
@@ -59,7 +59,7 @@ public init(vX: Int32, vY: Int32, vZ: Int32, aX: Int32, aY: Int32, aZ: Int32)
 Uniquely identifies the module using an `OTPModuleIdentifier`.
 
 ``` swift
-let identifier: OTPModuleIdentifier
+public static let identifier: OTPModuleIdentifier 
 ```
 
 ### `dataLength`
@@ -67,7 +67,7 @@ let identifier: OTPModuleIdentifier
 The size of the module's data in bytes.
 
 ``` swift
-let dataLength: OTPPDULength = 24
+public static let dataLength: OTPPDULength = 24
 ```
 
 ### `moduleLength`
@@ -75,7 +75,7 @@ let dataLength: OTPPDULength = 24
 The total size of the module in bytes, including identifiers and length.
 
 ``` swift
-let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.data.rawValue)
+public static let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.data.rawValue)
 ```
 
 ### `minPermitted`
@@ -83,7 +83,7 @@ let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.da
 The minimum permitted value for all variables in this module.
 
 ``` swift
-let minPermitted: Int32 = -360000000
+public static let minPermitted: Int32 = -360000000
 ```
 
 ### `maxPermitted`
@@ -91,7 +91,7 @@ let minPermitted: Int32 = -360000000
 The maximum permitted value for all variables in this module.
 
 ``` swift
-let maxPermitted: Int32 = 360000000
+public static let maxPermitted: Int32 = 360000000
 ```
 
 ### `vX`
@@ -99,7 +99,7 @@ let maxPermitted: Int32 = 360000000
 The X rotation velocity in thousandths of a decimal degree/s i.e. 5,000 = 5°/s.
 
 ``` swift
-var vX: Int32 = 0
+public var vX: Int32 = 0
 ```
 
 ### `vY`
@@ -107,7 +107,7 @@ var vX: Int32 = 0
 The Y rotation velocity in thousandths of a decimal degree/s i.e. 5,000 = 5°/s.
 
 ``` swift
-var vY: Int32 = 0
+public var vY: Int32 = 0
 ```
 
 ### `vZ`
@@ -115,7 +115,7 @@ var vY: Int32 = 0
 The Z rotation velocity in thousandths of a decimal degree/s i.e. 5,000 = 5°/s.
 
 ``` swift
-var vZ: Int32 = 0
+public var vZ: Int32 = 0
 ```
 
 ### `aX`
@@ -123,7 +123,7 @@ var vZ: Int32 = 0
 The X rotation acceleration in thousandths of a decimal degree/s² i.e. 5,000 = 5°/s².
 
 ``` swift
-var aX: Int32 = 0
+public var aX: Int32 = 0
 ```
 
 ### `aY`
@@ -131,7 +131,7 @@ var aX: Int32 = 0
 The Y rotation acceleration in thousandths of a decimal degree/s² i.e. 5,000 = 5°/s².
 
 ``` swift
-var aY: Int32 = 0
+public var aY: Int32 = 0
 ```
 
 ### `aZ`
@@ -139,7 +139,7 @@ var aY: Int32 = 0
 The Z rotation acceleration in thousandths of a decimal degree/s² i.e. 5,000 = 5°/s².
 
 ``` swift
-var aZ: Int32 = 0
+public var aZ: Int32 = 0
 ```
 
 ### `logDescription`
@@ -147,7 +147,7 @@ var aZ: Int32 = 0
 A human-readable log description of this module.
 
 ``` swift
-var logDescription: String
+public var logDescription: String 
 ```
 
 ## Methods
@@ -157,7 +157,7 @@ var logDescription: String
 Creates a Module as Data.
 
 ``` swift
-public func createAsData() -> Data
+public func createAsData() -> Data 
 ```
 
 #### Returns
@@ -169,7 +169,7 @@ The `OTPModule `as a `Data` object.
 Attempts to create an `OTPModuleRotationVelocityAccel` from the data.
 
 ``` swift
-public static func parse(fromData data: Data) throws -> (module: Self, length: OTPPDULength)
+public static func parse(fromData data: Data) throws -> (module: Self, length: OTPPDULength) 
 ```
 
 #### Parameters
@@ -189,7 +189,7 @@ A valid `OTPModuleRotationVelocityAccel` and the length of the PDU.
 Merges an arrray of modules.
 
 ``` swift
-public static func merge(modules: [OTPModule]) -> (module: Self?, excludePoint: Bool)
+public static func merge(modules: [OTPModule]) -> (module: Self?, excludePoint: Bool) 
 ```
 
 > 
@@ -207,7 +207,7 @@ An optional `OTPModule` of this type, and whether to exclude the `OTPPoint` due 
 Calculates whether this module is considered equal to another one.
 
 ``` swift
-public func isEqualToModule(_ module: OTPModule) -> Bool
+public func isEqualToModule(_ module: OTPModule) -> Bool 
 ```
 
 > 
@@ -225,7 +225,7 @@ Whether these `OTPModule`s are considered equal.
 Calculates a valid value for this fields in this module from the string provided.
 
 ``` swift
-public static func validValue(from string: String) -> Int32
+public static func validValue(from string: String) -> Int32 
 ```
 
 #### Parameters

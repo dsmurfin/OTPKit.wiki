@@ -3,7 +3,7 @@
 OTP Module Rotation
 
 ``` swift
-public struct OTPModuleRotation: OTPModule, Equatable
+public struct OTPModuleRotation: OTPModule, Equatable 
 ```
 
 Implements an OTP Standard Module of the Rotation type and handles creation and parsing.
@@ -30,7 +30,7 @@ Example usage:
 Initializes this `OTPModule` with default values.
 
 ``` swift
-public init()
+public init() 
 ```
 
 ### `init(x:y:z:)`
@@ -38,7 +38,7 @@ public init()
 Initializes an OTP Module Rotation.
 
 ``` swift
-public init(x: UInt32, y: UInt32, z: UInt32)
+public init(x: UInt32, y: UInt32, z: UInt32) 
 ```
 
 If values outside of the permitted range are used (0-359,999,999), the remainder will be initialized, for example when initialized as 450,000,000 (450°), the resulting initialized value will be 90,000,000 (90°).
@@ -56,7 +56,7 @@ If values outside of the permitted range are used (0-359,999,999), the remainder
 Uniquely identifies the module using an `OTPModuleIdentifier`.
 
 ``` swift
-let identifier: OTPModuleIdentifier
+public static let identifier: OTPModuleIdentifier 
 ```
 
 ### `dataLength`
@@ -64,7 +64,7 @@ let identifier: OTPModuleIdentifier
 The size of the module's data in bytes.
 
 ``` swift
-let dataLength: OTPPDULength = 12
+public static let dataLength: OTPPDULength = 12
 ```
 
 ### `moduleLength`
@@ -72,7 +72,7 @@ let dataLength: OTPPDULength = 12
 The total size of the module in bytes, including identifiers and length.
 
 ``` swift
-let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.data.rawValue)
+public static let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.data.rawValue)
 ```
 
 ### `minPermitted`
@@ -80,7 +80,7 @@ let moduleLength: OTPPDULength = dataLength + OTPPDULength(ModuleLayer.Offset.da
 The minimum permitted value for all variables in this module.
 
 ``` swift
-let minPermitted: UInt32 = 0
+public static let minPermitted: UInt32 = 0
 ```
 
 ### `maxPermitted`
@@ -88,7 +88,7 @@ let minPermitted: UInt32 = 0
 The maximum permitted value for all variables in this module.
 
 ``` swift
-let maxPermitted: UInt32 = 359999999
+public static let maxPermitted: UInt32 = 359999999
 ```
 
 ### `x`
@@ -96,7 +96,7 @@ let maxPermitted: UInt32 = 359999999
 The X rotation in millionths of a decimal degree i.e. 45,000,000 = 45°.
 
 ``` swift
-var x: UInt32 = 0
+public var x: UInt32 = 0
 ```
 
 ### `y`
@@ -104,7 +104,7 @@ var x: UInt32 = 0
 The Y rotation in millionths of a decimal degree i.e. 45,000,000 = 45°.
 
 ``` swift
-var y: UInt32 = 0
+public var y: UInt32 = 0
 ```
 
 ### `z`
@@ -112,7 +112,7 @@ var y: UInt32 = 0
 The Z rotation in millionths of a decimal degree i.e. 45,000,000 = 45°.
 
 ``` swift
-var z: UInt32 = 0
+public var z: UInt32 = 0
 ```
 
 ### `logDescription`
@@ -120,7 +120,7 @@ var z: UInt32 = 0
 A human-readable log description of this module.
 
 ``` swift
-var logDescription: String
+public var logDescription: String 
 ```
 
 ## Methods
@@ -130,7 +130,7 @@ var logDescription: String
 Creates a Module as Data.
 
 ``` swift
-public func createAsData() -> Data
+public func createAsData() -> Data 
 ```
 
 #### Returns
@@ -142,7 +142,7 @@ The `OTPModule `as a `Data` object.
 Attempts to create an `OTPModuleRotation` from the data.
 
 ``` swift
-public static func parse(fromData data: Data) throws -> (module: Self, length: OTPPDULength)
+public static func parse(fromData data: Data) throws -> (module: Self, length: OTPPDULength) 
 ```
 
 #### Parameters
@@ -162,7 +162,7 @@ A valid `OTPModuleRotation` and the length of the PDU.
 Merges an arrray of modules.
 
 ``` swift
-public static func merge(modules: [OTPModule]) -> (module: Self?, excludePoint: Bool)
+public static func merge(modules: [OTPModule]) -> (module: Self?, excludePoint: Bool) 
 ```
 
 > 
@@ -180,7 +180,7 @@ An optional `OTPModule` of this type, and whether to exclude the `OTPPoint` due 
 Calculates whether this module is considered equal to another one.
 
 ``` swift
-public func isEqualToModule(_ module: OTPModule) -> Bool
+public func isEqualToModule(_ module: OTPModule) -> Bool 
 ```
 
 > 
@@ -198,7 +198,7 @@ Whether these `OTPModule`s are considered equal.
 Calculates a valid value for this fields in this module from the string provided.
 
 ``` swift
-public static func validValue(from string: String) -> UInt32
+public static func validValue(from string: String) -> UInt32 
 ```
 
 #### Parameters

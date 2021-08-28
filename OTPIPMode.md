@@ -3,7 +3,7 @@
 IP Mode
 
 ``` swift
-public enum OTPIPMode
+public enum OTPIPMode: String, CaseIterable 
 ```
 
 The Internet Protocol version used by a Component.
@@ -25,7 +25,7 @@ The Internet Protocol version used by a Component.
 The `Component` should only use IPv4.
 
 ``` swift
-case ipv4Only
+case ipv4Only = "OTP-4"
 ```
 
 ### `ipv6Only`
@@ -33,7 +33,7 @@ case ipv4Only
 The `Component` should only use IPv6.
 
 ``` swift
-case ipv6Only
+case ipv6Only = "OTP-6"
 ```
 
 ### `ipv4And6`
@@ -41,7 +41,7 @@ case ipv6Only
 The `Component` should use IPv4 and IPv6.
 
 ``` swift
-case ipv4And6
+case ipv4And6 = "OTP-4/6"
 ```
 
 ## Properties
@@ -51,7 +51,7 @@ case ipv4And6
 An array of titles for all cases.
 
 ``` swift
-var titles: [String]
+public static var titles: [String] 
 ```
 
 ### `title`
@@ -59,5 +59,5 @@ var titles: [String]
 The title for this case.
 
 ``` swift
-var title: String
+public var title: String 
 ```
