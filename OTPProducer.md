@@ -281,3 +281,19 @@ public func updateModule(_ module: OTPModule, forPoint address: OTPAddress, prio
 #### Throws
 
 An error of type `PointValidationError`
+
+### `testOnlyResetTransformFolioNumbers(for:)`
+
+Resets the transform message folio numbers of one or more System Numbers for this Producer.
+
+``` swift
+public func testOnlyResetTransformFolioNumbers(for systemNumbers: [SystemNumber]? = nil) 
+```
+
+If no System Numbers are provided, folio numbers will be reset for all System Numbers.
+
+This should only be used by test applications for the purpose of testing Consumer implementations.
+
+#### Parameters
+
+  - systemNumbers: Optional: An optional array of System Numbers to be reset.
