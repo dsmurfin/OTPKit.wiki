@@ -287,7 +287,7 @@ An error of type `PointValidationError`
 Resets the transform message folio numbers of one or more System Numbers for this Producer.
 
 ``` swift
-public func testOnlyResetTransformFolioNumbers(for systemNumbers: [SystemNumber]? = nil) 
+public func testOnlyResetTransformFolioNumbers(for systemNumbers: [OTPSystemNumber]? = nil) 
 ```
 
 If no System Numbers are provided, folio numbers will be reset for all System Numbers.
